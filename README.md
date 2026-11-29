@@ -13,6 +13,11 @@
   <b>94.8% accuracy</b> · <b>0.989 ROC-AUC</b>: DenseNet121 on 2,000 validation face crops
 </p>
 
+<p align="center">
+  <a href="https://deepfake-detector-sanskriti.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Open the live demo"/></a><br/>
+  <b><a href="https://deepfake-detector-sanskriti.streamlit.app">▶ Try the live demo</a></b>: upload a short face video and see the per-frame scores
+</p>
+
 ---
 
 ## Overview
@@ -104,6 +109,15 @@ python src/extract_faces.py      # frames/  -> faces/
 python src/train_model.py        # faces/   -> outputs/metrics/ (model + plots + report)
 python src/video_predict.py path/to/video.mp4
 ```
+
+### Live demo
+
+```bash
+pip install -r demo/requirements.txt
+streamlit run demo/streamlit_app.py
+```
+
+The live demo runs `demo/streamlit_app.py` on Streamlit Community Cloud with the trained model at `outputs/metrics/best_model.h5`. It samples 16 frames, shows every face crop with its P(fake), and uses the same voting rule as `video_predict.py`. Any short clips placed in `demo/examples/` appear as one-click examples.
 
 ---
 
